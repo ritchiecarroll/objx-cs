@@ -1,29 +1,96 @@
-# objx
+# objx-cs
 
-An unofficial C# conversion of the Go module [`github.com/stretchr/objx`](https://github.com/stretchr/objx),
-produced by [go2cs](https://github.com/ritchiecarroll/go2cs).
+[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-255_matched_%2F_0_disclosed-brightgreen?logo=go)](https://github.com/ritchiecarroll/objx-cs/blob/nuget-0.5.3/VALIDATION.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@0.5.3-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/objx-cs/tree/nuget-0.5.3)
+[![Go module](https://img.shields.io/badge/Go_module-@v0.5.3-00ADD8?logo=go)](https://pkg.go.dev/github.com/stretchr/objx@v0.5.3) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.1-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.1)
 
-This repository is not affiliated with or endorsed by the authors of `github.com/stretchr/objx` or the Go project.
-Go users should use the upstream module.
+[github.com/stretchr/objx](https://github.com/stretchr/objx), a Go package that reads values out of nested maps and
+JSON by a path, converted to C# by [go2cs](https://github.com/ritchiecarroll/go2cs) and published on NuGet as
+[nugetgo.github.com.stretchr.objx](https://www.nuget.org/packages/nugetgo.github.com.stretchr.objx).
 
-## Upstream
+This conversion is unofficial: it is made by the go2cs project, and is not affiliated with or endorsed by Stretchr,
+Inc. or the Go project. Go programs should use the original.
+
+It is for Go code that was converted to C# and uses this module. New C# code has `System.Text.Json.Nodes`.
+
+## Install
+
+```
+dotnet add package nugetgo.github.com.stretchr.objx
+```
+
+The package needs .NET 10. It brings the parts of the Go standard library it uses, as the `go.*` packages of go2cs.
+
+## Example
+
+A C# program that calls the package. In a new console project, replace `Program.cs` with it.
+
+```csharp
+using go.github.com.stretchr;
+using objx = go.github.com.stretchr.objx_package;
+
+var (m, err) = objx.FromJSON("""{"name": "Ann", "address": {"city": "Oslo"}}""");
+if (err != null) throw new Exception(err.Error());
+Console.WriteLine(m.Get("address.city").Value.Str());
+Console.WriteLine(m.Get("address.street").Value.Str("unknown"));
+```
+
+It prints (run on Linux on 2026-12-27, with the source in this repository):
+
+```text
+Oslo
+unknown
+```
+
+## What was tested
+
+Go's own tests of the module, converted to C# and compared test by test with `go test` on linux/amd64 on 2026-12-26,
+with go2cs 1.26.12.1: **255 matched, 0 disclosed**. A disclosed test is one that differs from Go for a known reason,
+which its proof page gives.
+
+[VALIDATION.md](VALIDATION.md) has the counts for each Go package and links the proof pages. Benchmarks and Go's
+runnable examples are not run. The tests have not been compared on Windows or macOS.
+
+## Versions
 
 | | |
 |:--|:--|
-| Module | `github.com/stretchr/objx` |
-| Version | `v0.5.3` |
-| Sum | `h1:jmXUvGomnU1o3W/V5h2VEradbpJDwGrzugQQvL0POH4=` |
+| Go module | `github.com/stretchr/objx` v0.5.3 |
+| Checksum | `h1:jmXUvGomnU1o3W/V5h2VEradbpJDwGrzugQQvL0POH4=` |
+| NuGet package | 0.5.3, from the tag [nuget-0.5.3](https://github.com/ritchiecarroll/objx-cs/tree/nuget-0.5.3) |
+| go2cs | 1.26.12.1 |
+| Go standard library | Go 1.26.12 |
 
-## NuGet
+A rebuild of the same Go version adds a fourth, revision part: `0.5.3.N`, where N counts up from 1. The package holds
+one assembly. Its builds are equal on every platform, so it carries one set.
 
-Published as [`nugetgo.github.com.stretchr.objx`](https://www.nuget.org/packages/nugetgo.github.com.stretchr.objx)
-0.5.3 from this repository's tag `nuget-0.5.3`. A rebuild of the same Go version adds a fourth, revision part:
-`0.5.3.N`, where N counts up from 1. The package holds one assembly. Its builds are equal on every platform, so it
-carries one set.
+## Differences and limits
 
-unofficial go2cs C# conversion of github.com/stretchr/objx v0.5.3, built on the Go 1.26.12 standard library; not
-affiliated with or endorsed by Stretchr, Inc. or the Go project. Security: the Go standard library this package is
-built on includes no Go security fixes released after Go 1.26.12; review before any production use.
+- The C# API is the Go API. Methods are extension methods, so the namespace that holds the package needs a `using` of
+  its own. A pointer is `ж<T>`, and `.Value` reads through it. A Go string is `@string`. A Go error is a result, not
+  an exception, so check it.
+- It is usually slower than the Go original ([why](https://go2cs.net/FAQ.html#is-converted-code-slower-than-go)). The
+  speed of this package has not been measured.
+- It is compiled against the `go.*` packages of go2cs 1.26.12.1. A later release can need a rebuild of this package.
+- The Go standard library in it is that of Go 1.26.12, without the security fixes that Go released later. Review it
+  before any use in production.
+
+[Consuming converted Go from C#](https://go2cs.net/ConsumingGoFromCSharp.html) shows how each part of Go looks in C#,
+and [Limitations](https://go2cs.net/Limitations.html) has the differences in general.
+
+## Convert it yourself
+
+You need Go 1.26 and the .NET 10 SDK.
+
+```
+dotnet tool install -g go2cs --version 1.26.12.1
+git clone --branch v0.5.3 https://github.com/stretchr/objx
+cd objx
+go2cs -recurse=nuget . ../objx-converted
+```
+
+The C# project is then under `src/github.com/stretchr/objx` in the output folder, and `dotnet build` builds it. It can
+differ from this repository in small things, such as the first lines of each file, which name the version of the
+module.
 
 ## What is here
 
@@ -31,7 +98,7 @@ built on includes no Go security fixes released after Go 1.26.12; review before 
 |:--|:--|
 | `objx/` | C# generated by go2cs from the Go source, with one project for each Go package. Do not edit it: change the Go module and convert again. |
 | `objx/Directory.Build.targets` | written by the nugetgo pack: the assembly's copyright names the upstream holder |
-| `objx/nuget/README.md` | the package's README on nuget.org: its About section is written by hand, and the nugetgo pack rewrites only its generated block |
+| `objx/nuget/README.md` | the package's README on nuget.org: the nugetgo pack rewrites its generated block, and the rest is written by hand |
 | `Directory.Build.props`, `Directory.Build.targets` | the build settings go2cs generated; `GoStdLibVersion` is set here |
 | `LICENSE` | the upstream license, verbatim (MIT) |
 | `VALIDATION.md`, `index.md` | the validation summary the NuGet package ships, and its proof page(s), byte for byte as packed |
@@ -39,7 +106,7 @@ built on includes no Go security fixes released after Go 1.26.12; review before 
 The module sits one directory below the root build files on purpose: `objx/Directory.Build.targets` imports the
 nearest `Directory.Build.targets` above its own directory, which is the root one.
 
-## Building
+### Build this source
 
 ```
 cd objx
@@ -49,7 +116,7 @@ dotnet build github.com.stretchr.objx.csproj -c Release -p:GoStdLibVersion=1.26.
 The restore takes the `go.*` packages from nuget.org. `-p:GoStdLibVersion=1.26.12.1` pins the go2cs standard-library
 release the package was built against; without it the build takes the newest `1.26.*`.
 
-## Provenance
+### How it was made
 
 Converted with `go2cs -recurse=nuget -platforms linux/amd64` at go2cs commit `a1224efd75`: the go.* 1.26.12.1
 release record with commits to documents and to the pack's tools on top, whose runtime and source generators it
@@ -57,10 +124,13 @@ carries unchanged. Built and packed with the .NET SDK 10.0.405. The module's Go 
 the same commit: `github.com/stretchr/objx` 255 matched, 0 disclosed. The package ships that report as
 `VALIDATION.md`.
 
-## License
+## License and thanks
 
 The conversion is a derivative of the upstream source and carries its license. [LICENSE](LICENSE) is the upstream
 license, verbatim (MIT).
+
+The library is the work of Stretchr, Inc. and the contributors:
+[github.com/stretchr/objx](https://github.com/stretchr/objx). Thank you.
 
 ## For the module's maintainers
 
