@@ -9,6 +9,6 @@ Both sides of every reading were built with `-tags purego,safe,noasm`; the conve
 
 | Package | Matched | Disclosed | Input digest | Proof |
 |:--|--:|--:|:--|:--|
-| `github.com/stretchr/objx` | 255 | 0 | `sha256-48245ec6abbdfb2f4e4f8ee762010e033e8806a6546ff47ce66b516be8e055fb` | [index.md](index.md) |
+| `github.com/stretchr/objx` | 255 | 0 | `sha256-104878149b44dbd895afd6b528c85e17c51f75f2ec537c9166872a7870d3d783` | [index.md](index.md) |
 
 **Total: 255 matched · 0 disclosed** across 1 package(s).
