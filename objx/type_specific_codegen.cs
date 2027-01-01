@@ -349,8 +349,8 @@ internal static nint Int⁔(/*this*/ ref Value v, params ꓸꓸꓸnint optionalD
     }
     {
         var (s, ok) = v.data._<float64>(ᐧ); if (ok) {
-            if ((float64)(nint)s == s) {
-                return (nint)s;
+            if ((float64)trunc<nint>(s) == s) {
+                return trunc<nint>(s);
             }
         }
     }
@@ -362,8 +362,8 @@ internal static nint Int⁔(/*this*/ ref Value v, params ꓸꓸꓸnint optionalD
 
 internal static nint MustInt⁔(/*this*/ ref Value v) {
     var (s, ok) = v.data._<float64>(ᐧ); if (ok) {
-        if ((float64)(nint)s == s) {
-            return (nint)s;
+        if ((float64)trunc<nint>(s) == s) {
+            return trunc<nint>(s);
         }
     }
     return v.data._<nint>();

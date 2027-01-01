@@ -155,11 +155,11 @@ partial class objxᴛMap {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static ж<Value> Get(this Map m, @string selector) => objx_package.Get⁔(m, selector);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static Map Set(this Map m, @string selector, any value) => objx_package.Set⁔(m, selector, value);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) JSON(this Map m) => objx_package.JSON⁔(m);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string MustJSON(this Map m) => objx_package.MustJSON⁔(m);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) Base64(this Map m) => objx_package.Base64⁔(m);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string MustBase64(this Map m) => objx_package.MustBase64⁔(m);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static @string MustJSON(this Map m) => objx_package.MustJSON⁔(m);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static (@string, error) Base64(this Map m) => objx_package.Base64⁔(m);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static @string MustBase64(this Map m) => objx_package.MustBase64⁔(m);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) SignedBase64(this Map m, @string key) => objx_package.SignedBase64⁔(m, key);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static @string MustSignedBase64(this Map m, @string key) => objx_package.MustSignedBase64⁔(m, key);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static @string MustSignedBase64(this Map m, @string key) => objx_package.MustSignedBase64⁔(m, key);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static url.Values URLValues(this Map m) => objx_package.URLValues⁔(m);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void parseURLValues(this Map m, Map queryMap, url.Values vals, @string key) => objx_package.parseURLValues⁔(m, queryMap, vals, key);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static (@string, error) URLQuery(this Map m) => objx_package.URLQuery⁔(m);
